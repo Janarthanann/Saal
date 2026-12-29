@@ -302,7 +302,7 @@ function RateControl({ f }: { f: F }) {
     <>
       <div className="flex items-baseline justify-between text-sm">
         <span className="font-medium">
-          <Money usd={f.rate[0]} /> to <Money usd={f.rate[1]} />
+          <Money amount={f.rate[0]} /> to <Money amount={f.rate[1]} />
         </span>
         <span className="text-xs text-muted-foreground">an hour</span>
       </div>
@@ -695,10 +695,10 @@ function RateSheet({ f }: { f: F }) {
   const { currency } = useCurrency();
   const [lo, hi] = f.rate;
 
-  // The field holds the reader's own currency and the state holds dollars, so
+  // The field holds the reader's own currency and the state holds rupees, so
   // the conversion happens at the edge in both directions. Rounding on the way
-  // in is what keeps a euro field from writing 41.30435 into a dollar rate.
-  const toField = (usd: number) => Math.round(usd * currency.rate);
+  // in is what keeps a euro field from writing 41.30435 into a rupee rate.
+  const toField = (amount: number) => Math.round(amount * currency.rate);
   const fromField = (v: number) => Math.round(v / currency.rate);
 
   const field =

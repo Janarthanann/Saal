@@ -91,7 +91,7 @@ export function RateBands({
         </div>
         <p className="max-w-[34ch] text-sm text-balance text-muted-foreground md:text-right">
           One axis, so the overlap shows: four of the six meet around fifty
-          dollars.
+          rupees.
         </p>
       </div>
 
@@ -142,10 +142,10 @@ export function RateBands({
 
               <span className="text-sm tabular-nums lg:text-right">
                 <span className="font-medium">
-                  <Money usd={band.low} /> – <Money usd={band.high} />
+                  <Money amount={band.low} /> – <Money amount={band.high} />
                 </span>
                 <span className="mt-1 block text-muted-foreground">
-                  most at <Money usd={band.median} />
+                  most at <Money amount={band.median} />
                 </span>
               </span>
 
@@ -174,10 +174,10 @@ export function RateBands({
           readings off one ruler. */}
       <div className="mt-3 flex justify-between text-xs text-muted-foreground tabular-nums">
         <span>
-          <Money usd={rateFloor} /> — the lowest rate anyone teaches for
+          <Money amount={rateFloor} /> — the lowest rate anyone teaches for
         </span>
         <span>
-          <Money usd={rateCeiling} /> — the highest
+          <Money amount={rateCeiling} /> — the highest
         </span>
       </div>
 
@@ -204,7 +204,7 @@ export function RateBands({
           A band is a range; a figure below is a person — the least anyone asks
           to teach that subject, at any level. So Spanish opens at{" "}
           <Money
-            usd={subjects.find((s) => s.slug === "spanish")?.fromRate ?? 26}
+            amount={subjects.find((s) => s.slug === "spanish")?.fromRate ?? 26}
           />{" "}
           while its band starts higher.
         </p>
@@ -232,7 +232,7 @@ export function RateBands({
                 >
                   <span className="min-w-0 text-sm font-medium">{s.name}</span>
                   <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
-                    <Money usd={s.fromRate} />
+                    <Money amount={s.fromRate} />
                   </span>
                 </Link>
               </li>

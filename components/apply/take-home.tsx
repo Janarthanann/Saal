@@ -88,7 +88,7 @@ export function TakeHome() {
       return next;
     });
 
-  const width = (usd: number) => `${(usd / ceiling) * 100}%`;
+  const width = (amount: number) => `${(amount / ceiling) * 100}%`;
 
   return (
     <section className={container}>
@@ -200,7 +200,7 @@ export function TakeHome() {
             <div className="flex items-baseline justify-between gap-3">
               <p className="text-sm font-medium">Your rate</p>
               <p className="text-sm tabular-nums">
-                <Money usd={rate} per="lesson" />
+                <Money amount={rate} per="lesson" />
               </p>
             </div>
             <Slider
@@ -228,7 +228,7 @@ export function TakeHome() {
               order read down a column instead of across a row. The figure is
               the answer and the bars are the working. */}
           <p className="mt-4 text-6xl tracking-tighter tabular-nums sm:text-7xl">
-            <Money usd={kept * 4} />
+            <Money amount={kept * 4} />
           </p>
           {/* `text-pretty` because the sentence is built out of a figure that
               moves: at one lesson it is shorter than at twenty-one, and the
@@ -246,7 +246,7 @@ export function TakeHome() {
             ) : (
               <>
                 {lessons} {lessons === 1 ? "lesson" : "lessons"} a week at{" "}
-                <Money usd={perLesson} />, on four weeks, with Saal&rsquo;s{" "}
+                <Money amount={perLesson} />, on four weeks, with Saal&rsquo;s{" "}
                 {Math.round(saalTake * 100)}% already taken off. A free first
                 half hour is not counted here — nobody is paid for one, and you
                 cap how many of them you take.
@@ -301,10 +301,10 @@ export function TakeHome() {
             <div className="mt-3 flex flex-wrap justify-between gap-x-6 border-t border-border pt-3 text-xs text-muted-foreground">
               <span>
                 The grey tail is Saal&rsquo;s {Math.round(saalTake * 100)}% —{" "}
-                <Money usd={gross - kept} /> of this week
+                <Money amount={gross - kept} /> of this week
               </span>
               <span className="tabular-nums">
-                <Money usd={ceiling} /> if you taught every slot
+                <Money amount={ceiling} /> if you taught every slot
               </span>
             </div>
           </div>
@@ -313,7 +313,7 @@ export function TakeHome() {
             <div>
               <dt className="text-sm text-muted-foreground">A week</dt>
               <dd className="mt-1.5 text-xl tracking-tight tabular-nums">
-                <Money usd={kept} />
+                <Money amount={kept} />
               </dd>
             </div>
             <div>
@@ -321,7 +321,7 @@ export function TakeHome() {
                 A school year, {schoolYearWeeks} weeks
               </dt>
               <dd className="mt-1.5 text-xl tracking-tight tabular-nums">
-                <Money usd={kept * schoolYearWeeks} />
+                <Money amount={kept * schoolYearWeeks} />
               </dd>
             </div>
           </dl>

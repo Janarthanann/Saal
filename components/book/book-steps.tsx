@@ -331,7 +331,7 @@ export function StepPay({ tutor, booking, set, errors }: StepProps) {
       {total === 0 ? (
         <div className="rounded-sm border border-border bg-accent p-6">
           <p className="text-2xl tracking-tight tabular-nums">
-            <Money usd={0} />
+            <Money amount={0} />
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
             Add a card the day you book a paid lesson, and not before. If you go

@@ -110,7 +110,7 @@ export function useTutorFilters({
       id: "rate",
       label: (
         <>
-          <Money usd={rate[0]} /> to <Money usd={rate[1]} /> an hour
+          <Money amount={rate[0]} /> to <Money amount={rate[1]} /> an hour
         </>
       ),
       clear: () => setRate([RATE_MIN, RATE_MAX]),

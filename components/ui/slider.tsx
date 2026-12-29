@@ -51,7 +51,7 @@ function Slider({
   // reads the shape of the value prop, the control counts the thumbs. Hand a
   // one-thumb slider `value={[n]}` and the arrow keys give back `[n]` while a
   // pointer drag gives back a bare `n`, so a caller written for either shape
-  // reads `undefined` from the other and prints $NaN. The published type
+  // reads `undefined` from the other and prints NaN. The published type
   // already promises the shape that went in comes back — this keeps it.
   const shape = (v: number | readonly number[]) =>
     Array.isArray(given)

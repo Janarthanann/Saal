@@ -20,7 +20,7 @@ export function ApplyHead() {
           label: "Of your rate, kept",
         },
         {
-          value: <Money usd={medianRate} per="hr" />,
+          value: <Money amount={medianRate} per="hr" />,
           label: "What the median tutor charges",
         },
       ]}

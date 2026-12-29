@@ -10,18 +10,18 @@ import {
 import { reach } from "@/components/reach";
 import { cn } from "@/lib/utils";
 
-// The market is the US and the prices are USD, so this is not a localisation
-// feature — it is a template feature. A buyer reselling this will not be
-// selling into the US, and the thing they need to see working is that every
-// price on the page goes through one component and moves together.
+// The prices are in rupees (INR), so this is not a localisation feature — it is
+// a template feature. A buyer reselling this will not be selling into India,
+// and the thing they need to see working is that every price on the page goes
+// through one component and moves together.
 //
-// Which is the rule this file exists to enforce: a `$38` written into copy is a
+// Which is the rule this file exists to enforce: a `₹38` written into copy is a
 // price that lies the moment the control is touched. Every figure that is money
 // renders through <Money>.
 export const currencies = [
-  { id: "USD", symbol: "$", rate: 1 },
-  { id: "EUR", symbol: "€", rate: 0.92 },
-  { id: "GBP", symbol: "£", rate: 0.79 },
+  { id: "INR", symbol: "₹", rate: 1 },
+  { id: "EUR", symbol: "€", rate: 0.011 },
+  { id: "GBP", symbol: "£", rate: 0.0095 },
 ] as const;
 
 export type Currency = (typeof currencies)[number];
@@ -35,7 +35,7 @@ const Ctx = createContext<{
 
 // The pick is read through useSyncExternalStore rather than copied into state
 // by an effect — the same argument as lib/use-shortlist.ts, which this file now
-// matches. USD on the server and through hydration, the saved pick on the
+// matches. INR on the server and through hydration, the saved pick on the
 // commit after it, and no setState in an effect for React to warn about.
 //
 // Where the pick lives once the browser has refused storage. The choice still
@@ -95,31 +95,31 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 
 export const useCurrency = () => useContext(Ctx);
 
-// Every price on the site. `usd` is the figure in the market's own currency and
+// Every price on the site. `amount` is the figure in the market's own currency and
 // the conversion is demo arithmetic, not a rate feed — there is no backend here
 // and a template that pretended otherwise would break on the buyer's first day.
 export function Money({
-  usd,
+  amount,
   per,
   className,
 }: {
-  usd: number;
+  amount: number;
   // "hr", "lesson", "mo" — rendered muted and at the same size, which is the
   // style's split-weight line rather than a smaller unit hanging off a figure.
   per?: string;
   className?: string;
 }) {
   const { currency } = useCurrency();
-  const value = usd * currency.rate;
-  // Whole dollars above ten, cents below it: $38 and $4.50 are both how a price
-  // in this range is actually written, and rounding the second to $5 would be
+  const value = amount * currency.rate;
+  // Whole rupees above ten, paise below it: ₹38 and ₹4.50 are both how a price
+  // in this range is actually written, and rounding the second to ₹5 would be
   // a different claim. Zero is the exception at the bottom of that rule — a
   // page whose whole argument is that Saal adds nothing to a rate has to be
-  // able to print that as $0 rather than as $0.00, and no currency writes its
-  // zero with cents on it.
+  // able to print that as ₹0 rather than as ₹0.00, and no currency writes its
+  // zero with paise on it.
   const shown =
     value >= 10 || value === 0
-      ? Math.round(value).toLocaleString("en-US")
+      ? Math.round(value).toLocaleString("en-IN")
       : value.toFixed(2);
 
   return (
@@ -153,7 +153,7 @@ export function CurrencySelect() {
             className={cn(
               reach,
               // nowrap: the space between the symbol and the code is the one
-              // place "$ USD" can break, and in a 54px chip it takes it.
+              // place "₹ INR" can break, and in a 54px chip it takes it.
               "rounded-control px-3 py-1 text-xs whitespace-nowrap press",
               active
                 ? "bg-card font-medium text-foreground shadow-soft active:shadow-none"

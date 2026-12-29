@@ -10,7 +10,7 @@ import type { useTutorFilters } from "@/components/search/use-tutor-filters";
 type F = ReturnType<typeof useTutorFilters>;
 
 // The three budget caps the panel offers, read back the other way: a rate
-// ceiling of 60 reopens the panel on "Up to $60/hr", and any other ceiling is
+// ceiling of 60 reopens the panel on "Up to ₹60/hr", and any other ceiling is
 // a range the panel has no option for and shows as "Any rate". The panel is a
 // coarse control on purpose, so the loss is by design rather than a rounding
 // bug — the rail's slider is where a ceiling of 63 is set and read.

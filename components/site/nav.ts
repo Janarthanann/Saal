@@ -23,7 +23,7 @@ export type NavLink = { label: string; href: string };
  *
  *  So the href is resolved here instead, at module scope, which keeps the thing
  *  that mattered about `/book`: no slug is typed. The conditions are what makes
- *  a checkout worth opening cold — the free first lesson gives the $0 path and
+ *  a checkout worth opening cold — the free first lesson gives the ₹0 path and
  *  the step that asks for no card, `both` makes online-or-in-person a question
  *  rather than an answer already given, and a second level means the grade
  *  select has something in it.

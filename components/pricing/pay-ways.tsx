@@ -50,7 +50,7 @@ export function PayWays({
         <p className="mt-5 max-w-[46ch] text-base text-muted-foreground">
           At{" "}
           <span className="font-medium text-foreground">
-            <Money usd={rate} />
+            <Money amount={rate} />
           </span>
           , what most {band.level.toLowerCase()} tutors charge. A rate buys{" "}
           {lessonMinutes} minutes; longer lessons are pro rata against that.
@@ -122,7 +122,7 @@ export function PayWays({
 
               <p className="mt-5 flex flex-wrap items-baseline gap-x-2">
                 <span className="text-4xl tracking-tighter tabular-nums">
-                  {total === 0 ? "Nothing" : <Money usd={total} />}
+                  {total === 0 ? "Nothing" : <Money amount={total} />}
                 </span>
                 <span className="text-xs tracking-widest text-muted-foreground uppercase">
                   {plan.unit(length)}
@@ -143,13 +143,13 @@ export function PayWays({
                       {l.label}
                     </dt>
                     <dd className="shrink-0 text-sm tabular-nums">
-                      {l.usd < 0 ? (
+                      {l.amount < 0 ? (
                         <>
                           &minus;
-                          <Money usd={-l.usd} />
+                          <Money amount={-l.amount} />
                         </>
                       ) : (
-                        <Money usd={l.usd} />
+                        <Money amount={l.amount} />
                       )}
                     </dd>
                   </div>

@@ -38,7 +38,7 @@ import { pageMeta } from "@/lib/seo";
 // be in it are the ones they typed.
 export const metadata: Metadata = pageMeta({
   title: "Find a checked tutor, online or at your table",
-  description: `${rosterSize.toLocaleString("en-US")} US tutors cleared on five checks, across ${subjects.length} subjects and ${metros.length} metros. Meet one free for ${freeMinutes} minutes before you pay for anything. The median lesson is $${medianRate}.`,
+  description: `${rosterSize.toLocaleString("en-US")} US tutors cleared on five checks, across ${subjects.length} subjects and ${metros.length} metros. Meet one free for ${freeMinutes} minutes before you pay for anything. The median lesson is ₹${medianRate}.`,
   path: "/",
 });
 

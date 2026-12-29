@@ -87,7 +87,7 @@ function PickerRow({
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium">{tutor.name}</p>
         <p className="truncate text-xs text-muted-foreground">
-          <Money usd={tutor.rate} per="hr" /> · {tutor.rating.toFixed(1)} ·{" "}
+          <Money amount={tutor.rate} per="hr" /> · {tutor.rating.toFixed(1)} ·{" "}
           {tutor.city}
         </p>
       </div>

@@ -9,7 +9,7 @@ import { founded, team } from "@/lib/data";
 
 // What a family used to have to commit before a tutor had taught anything. It
 // is not a Saal price and never will be, and it still renders through <Money>
-// — a figure left in dollars while every other number on the page moves with
+// — a figure left in rupees while every other number on the page moves with
 // the footer's control reads as a bug rather than as a foreign invoice.
 const agencyPackage = 1200;
 
@@ -81,7 +81,7 @@ export function WhyWeStarted() {
 
         <div className="lg:pb-2">
           <p className="text-5xl tracking-tighter tabular-nums sm:text-6xl">
-            <Money usd={agencyPackage} />
+            <Money amount={agencyPackage} />
           </p>
           <p className="mt-6 max-w-[42ch] text-base text-muted-foreground">
             Committed in August, before a tutor had taught a lesson. Saal was

@@ -69,7 +69,7 @@ function Tile({ slug }: { slug: SubjectSlug }) {
       </div>
       <h3 className="mt-auto pt-10 text-base font-medium">{s.name}</h3>
       <p className="mt-1 text-sm text-muted-foreground">
-        {s.tutors} tutors · from <Money usd={s.fromRate} per="hr" />
+        {s.tutors} tutors · from <Money amount={s.fromRate} per="hr" />
       </p>
     </Link>
   );

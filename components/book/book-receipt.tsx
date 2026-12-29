@@ -214,12 +214,12 @@ export function BookReceipt({
           >
             <dt className="min-w-0 text-muted-foreground">{l.label}</dt>
             <dd className="tabular-nums whitespace-nowrap">
-              {l.usd < 0 ? (
+              {l.amount < 0 ? (
                 <span className="text-primary-ink">
-                  −<Money usd={-l.usd} />
+                  −<Money amount={-l.amount} />
                 </span>
               ) : (
-                <Money usd={l.usd} />
+                <Money amount={l.amount} />
               )}
             </dd>
           </div>
@@ -231,7 +231,7 @@ export function BookReceipt({
               {promoCode} <span className="tabular-nums">(10%)</span>
             </dt>
             <dd className="text-primary-ink tabular-nums whitespace-nowrap">
-              −<Money usd={discount} />
+              −<Money amount={discount} />
             </dd>
           </div>
         )}
@@ -242,7 +242,7 @@ export function BookReceipt({
         <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3 text-base">
           <dt className="min-w-0 font-medium">Charged today</dt>
           <dd className="font-medium tabular-nums whitespace-nowrap">
-            <Money usd={total} />
+            <Money amount={total} />
           </dd>
         </div>
 
@@ -250,7 +250,7 @@ export function BookReceipt({
           <div className="flex items-baseline justify-between gap-4">
             <dt className="min-w-0 text-muted-foreground">Then every week</dt>
             <dd className="tabular-nums whitespace-nowrap">
-              <Money usd={after.usd} per={after.per} />
+              <Money amount={after.amount} per={after.per} />
             </dd>
           </div>
         )}

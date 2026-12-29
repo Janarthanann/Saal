@@ -88,7 +88,7 @@ export function TestPrepCells() {
                     )}
                   >
                     from&nbsp;
-                    <Money usd={c.subject.fromRate} per="hr" />
+                    <Money amount={c.subject.fromRate} per="hr" />
                   </span>
                 </div>
 

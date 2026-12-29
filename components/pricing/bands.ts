@@ -43,5 +43,5 @@ export const bandLink: Record<string, { href: string; label: string }> = {
 /** Where a figure sits on the marketplace's whole span, as a percentage. One
  *  function for every mark on the page, so a segment and the tick inside it
  *  cannot be laid out against two different scales. */
-export const at = (usd: number) =>
-  ((usd - rateFloor) / (rateCeiling - rateFloor)) * 100;
+export const at = (amount: number) =>
+  ((amount - rateFloor) / (rateCeiling - rateFloor)) * 100;

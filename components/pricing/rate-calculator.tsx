@@ -57,7 +57,7 @@ export function readingFor(
 // /become-a-tutor.
 export function RateCalculator({
   /** What the slider opens on. A profile hands in its own tutor's rate: a
-   *  calculator that opens at the site median on a page printing $58 is the
+   *  calculator that opens at the site median on a page printing ₹58 is the
    *  page disagreeing with itself in one screenful. */
   startRate = 44,
   className,
@@ -153,7 +153,7 @@ export function RateCalculator({
         <div className="flex items-baseline justify-between gap-3">
           <p className="text-sm font-medium">Your tutor&rsquo;s rate</p>
           <p className="text-sm tabular-nums">
-            <Money usd={rate} per="hr" />
+            <Money amount={rate} per="hr" />
           </p>
         </div>
         <Slider
@@ -169,12 +169,12 @@ export function RateCalculator({
 
       <div className="mt-6 border-t border-border pt-5">
         <p className="text-4xl tracking-tighter tabular-nums">
-          <Money usd={monthly} per="mo" />
+          <Money amount={monthly} per="mo" />
         </p>
         <p className="mt-2 text-sm text-muted-foreground">
-          {lessons} lessons a month, at <Money usd={perLesson} /> each — a{" "}
+          {lessons} lessons a month, at <Money amount={perLesson} /> each — a{" "}
           {length}-minute lesson against a rate quoted for {lessonMinutes}. A
-          ten-lesson pack takes <Money usd={packSaving} /> off that.
+          ten-lesson pack takes <Money amount={packSaving} /> off that.
         </p>
       </div>
     </div>

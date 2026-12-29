@@ -56,7 +56,7 @@ function recordCsv() {
     "Learner",
     "Minutes",
     "Taken",
-    "Paid (USD)",
+    "Paid (INR)",
     "Rating",
     "Note",
   ];
@@ -229,7 +229,7 @@ function Row({
               <span className="tabular-nums">· {lesson.minutes} min</span>
               <span>
                 ·{" "}
-                {lesson.first ? "First half hour, free" : <Money usd={paid} />}
+                {lesson.first ? "First half hour, free" : <Money amount={paid} />}
               </span>
             </p>
           </div>

@@ -44,13 +44,13 @@ export function planNotes(
     single: <>No card is kept. Book the next one when your week allows it.</>,
     weekly: weekly ? (
       <>
-        Then <Money usd={weekly.usd} per={weekly.per} />, and the week you stop
+        Then <Money amount={weekly.amount} per={weekly.per} />, and the week you stop
         is the last one charged.
       </>
     ) : null,
     pack: (
       <>
-        <Money usd={lessonCost(rate, length)} /> back against {packLessons}{" "}
+        <Money amount={lessonCost(rate, length)} /> back against {packLessons}{" "}
         lessons paid as {packPaidLessons}, taken off the price today.
       </>
     ),

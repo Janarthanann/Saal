@@ -146,7 +146,7 @@ export function Join({ start = "learn" }: { start?: Branch }) {
                 <span>
                   <span className="font-medium">{subject.name}</span>
                   <span className="text-muted-foreground">
-                    {" · "}from <Money usd={subject.fromRate} /> an hour
+                    {" · "}from <Money amount={subject.fromRate} /> an hour
                   </span>
                 </span>
               )

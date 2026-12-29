@@ -166,13 +166,13 @@ export function BookingSummary({
         <div className="flex items-center justify-between gap-4">
           <dt className="text-muted-foreground">Any lesson after that</dt>
           <dd className="font-medium">
-            <Money usd={tutor.rate} per="hr" />
+            <Money amount={tutor.rate} per="hr" />
           </dd>
         </div>
         <div className="flex items-center justify-between gap-4 pt-2 text-base">
           <dt className="font-medium">Charged today</dt>
           <dd className="rounded-lg bg-sage px-2.5 py-0.5 text-sm font-medium text-sage-ink">
-            <Money usd={0} />
+            <Money amount={0} />
           </dd>
         </div>
       </dl>

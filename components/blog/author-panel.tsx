@@ -52,7 +52,7 @@ export function AuthorPanel({
                 A fifty-minute lesson
               </dt>
               <dd className="mt-1 text-xl tracking-tight tabular-nums">
-                <Money usd={tutor.rate} />
+                <Money amount={tutor.rate} />
               </dd>
             </div>
             <div>

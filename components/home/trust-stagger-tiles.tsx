@@ -266,7 +266,7 @@ export function TrustStaggerTiles() {
                 aria-hidden
                 className="ghost-digits ghost-digits-brand bg-clip-text text-5xl tracking-tighter text-transparent transition-colors select-none group-hover:text-primary-ink group-active:text-primary-ink/70 motion-reduce:transition-none lg:text-6xl [&_span]:text-inherit"
               >
-                {f.value ?? <Money usd={medianRate} />}
+                {f.value ?? <Money amount={medianRate} />}
               </span>
               {/* The site's own hover mark, third caller, and here it is drawn
                   to the numeral rather than to a tile: `size-5` beside 60px of
@@ -300,7 +300,7 @@ export function TrustStaggerTiles() {
                 wanted. mt-auto stays for the width where one of them wraps
                 anyway — it keeps the four restatements on one line. */}
             <p className="mt-auto pt-8 text-xl tracking-tighter tabular-nums">
-              {f.figure ?? <Money usd={medianRate} per="lesson" />}
+              {f.figure ?? <Money amount={medianRate} per="lesson" />}
             </p>
           </Link>
         ))}

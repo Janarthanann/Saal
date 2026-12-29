@@ -197,7 +197,7 @@ export function ProfileRail({
       <div className="mt-10 flex items-center justify-between gap-4 rounded-lg bg-card p-4 shadow-soft-lg sm:p-5">
         <div className="min-w-0">
           <p className="text-xl font-medium tabular-nums">
-            From <Money usd={tutor.rate} per="hr" />
+            From <Money amount={tutor.rate} per="hr" />
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
             A fifty-minute lesson

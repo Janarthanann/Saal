@@ -125,14 +125,14 @@ export function SubjectCard({ subject, litLevel }: { subject: Subject; litLevel:
 
         {/* flex-wrap, because this is one of the two shapes the floor names:
             a variable-length figure beside a fixed-width pill. At 390 inside a
-            card "356 tutors" and "from $26/hr" do not both fit on the line. */}
+            card "356 tutors" and "from ₹26/hr" do not both fit on the line. */}
         <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2 border-t border-border pt-4 text-sm">
           <span className="text-muted-foreground tabular-nums">
             {subject.tutors} tutors
           </span>
           <span className="inline-flex shrink-0 items-center rounded-control bg-primary/10 px-3 py-1 text-primary-ink tabular-nums">
             from&nbsp;
-            <Money usd={subject.fromRate} per="hr" />
+            <Money amount={subject.fromRate} per="hr" />
           </span>
         </span>
       </span>

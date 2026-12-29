@@ -207,10 +207,10 @@ export function ApplyForm() {
                     {band.level} tutors set between
                   </p>
                   <p className="mt-1 text-sm tabular-nums">
-                    <Money usd={band.low} /> and <Money usd={band.high} />
+                    <Money amount={band.low} /> and <Money amount={band.high} />
                     <span className="text-muted-foreground">
                       {" "}
-                      · median <Money usd={band.median} />
+                      · median <Money amount={band.median} />
                     </span>
                   </p>
                 </div>

@@ -35,7 +35,7 @@ export async function generateMetadata({
 
   return pageMeta({
     title: `${subject.name} tutors`,
-    description: `${subject.tutors} ${subject.name} tutors, from $${subject.fromRate} an hour, at ${subject.levels.join(", ").toLowerCase()} level. The first thirty minutes with any of them are free.`,
+    description: `${subject.tutors} ${subject.name} tutors, from ₹${subject.fromRate} an hour, at ${subject.levels.join(", ").toLowerCase()} level. The first thirty minutes with any of them are free.`,
     path: `/subjects/${subject.slug}`,
   });
 }

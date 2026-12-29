@@ -90,7 +90,7 @@ export function Byline({
             // on the line under it. In a row it has whatever is left once the
             // price is placed — and the price is the half that may not be
             // dropped. One string with `truncate` on it printed *…your course
-            // grades · $52…* and cut the only figure in the row in half.
+            // grades · ₹52…* and cut the only figure in the row in half.
             stack ? "text-pretty" : "flex min-w-0 items-baseline gap-1",
           )}
         >
@@ -98,7 +98,7 @@ export function Byline({
             <>
               {tutor.headline}
               <span className="mt-1.5 block text-foreground">
-                <Money usd={tutor.rate} per="lesson" className="tabular-nums" />
+                <Money amount={tutor.rate} per="lesson" className="tabular-nums" />
                 <span aria-hidden className="text-muted-foreground">
                   {" "}
                   ·{" "}
@@ -113,7 +113,7 @@ export function Byline({
                 ·
               </span>
               <Money
-                usd={tutor.rate}
+                amount={tutor.rate}
                 per="lesson"
                 className="shrink-0 tabular-nums"
               />

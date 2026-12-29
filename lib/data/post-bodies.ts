@@ -185,7 +185,7 @@ export const postBodies: PostBody[] = [
   {
     slug: "what-an-hour-should-cost",
     standfirst:
-      "An hour of tutoring in the US runs from about twenty dollars to about seventy, and nearly all of that spread is one variable.",
+      "An hour of tutoring runs from about twenty rupees to about seventy, and nearly all of that spread is one variable.",
     sections: [
       {
         heading: "The level sets the rate",

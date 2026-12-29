@@ -10,7 +10,7 @@ export function PricingHead() {
       eyebrow="What tutoring costs"
       heading="Tutors set the price. We never add to it."
       facts={[
-        { value: <Money usd={0} />, label: "Added to a tutor's rate" },
+        { value: <Money amount={0} />, label: "Added to a tutor's rate" },
         { value: `${lessonMinutes} min`, label: "What one rate buys" },
       ]}
       cta={{ href: "/tutors", label: "Find a tutor" }}

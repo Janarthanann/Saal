@@ -1051,7 +1051,7 @@ export function levelPhrase(levels: Level[]): string {
 /** What the middle tutor on the roster charges.
  *
  *  Derived rather than typed, and it was typed twice before this: one section
- *  printed *the median on the platform is $48/hr* and opened its slider on 48,
+ *  printed *the median on the platform is ₹48/hr* and opened its slider on 48,
  *  both by hand, against twenty-four rates that happen
  *  to have 48 in the twelfth and thirteenth places. The figure was right and
  *  would have stopped being right the first time somebody edited a rate — the

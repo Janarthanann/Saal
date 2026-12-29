@@ -95,7 +95,7 @@ export function SubjectHero({
               caption={`${subject.name} tutors on Saal`}
             />
             <Figure
-              value={<Money usd={subject.fromRate} per="hr" />}
+              value={<Money amount={subject.fromRate} per="hr" />}
               caption="Lowest rate anyone charges"
             />
           </div>

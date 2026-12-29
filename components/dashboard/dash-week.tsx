@@ -271,7 +271,7 @@ function Row({
               <span className="tabular-nums">· {lesson.minutes} min</span>
               <span>
                 ·{" "}
-                {lesson.first ? "First half hour, free" : <Money usd={cost} />}
+                {lesson.first ? "First half hour, free" : <Money amount={cost} />}
               </span>
               {!learner.self && <span>· {learner.name}</span>}
             </p>
@@ -319,7 +319,7 @@ function Row({
           {/* Three sentences, not two, and the third one is the reason. A late
               cancellation costs half the rate — except on a free first lesson,
               where half of nothing is nothing, and a panel saying *{first}
-              keeps half the rate* over a button reading $0 is the page
+              keeps half the rate* over a button reading ₹0 is the page
               contradicting itself inside four inches. Found by opening this on
               the one row in the array it reads differently for, which is what
               the rule about reading a string with every value is for. */}
@@ -343,7 +343,7 @@ function Row({
             >
               {charged && !freeToCancel ? (
                 <span>
-                  Cancel anyway · <Money usd={halfRate} />
+                  Cancel anyway · <Money amount={halfRate} />
                 </span>
               ) : (
                 "Cancel the lesson"
@@ -437,7 +437,7 @@ function MovePanel({
               "Move the lesson"
             ) : (
               <span>
-                Move it · <Money usd={halfRate} />
+                Move it · <Money amount={halfRate} />
               </span>
             )}
           </Button>

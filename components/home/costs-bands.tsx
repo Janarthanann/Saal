@@ -58,7 +58,7 @@ const perWeek = [1, 2, 3, 4] as const;
 // one number are two numbers waiting for a band to move.
 
 // Which row a dragged rate belongs to. Nearest median, not "the band whose
-// range contains it": the ranges overlap four deep around fifty dollars, so
+// range contains it": the ranges overlap four deep around fifty rupees, so
 // containment has no single answer there. The medians climb, so the regions
 // come out contiguous and in order — dragging right never sends the selection
 // back up the list — and every rate still lands inside the range its own row
@@ -134,7 +134,7 @@ export function CostsBands() {
                     )}
                   </span>
                   <span className="mt-0.5 block text-xs text-muted-foreground tabular-nums">
-                    <Money usd={b.low} /> – <Money usd={b.high} /> a lesson
+                    <Money amount={b.low} /> – <Money amount={b.high} /> a lesson
                   </span>
                 </span>
                 {/* The reference's radio: filled when chosen, a plain well
@@ -199,7 +199,7 @@ export function CostsBands() {
               </p>
               <p className="mt-5 flex items-baseline gap-1.5">
                 <Money
-                  usd={rate}
+                  amount={rate}
                   className="text-5xl tracking-tighter tabular-nums"
                 />
                 <span className="text-sm text-primary-foreground/85">
@@ -232,10 +232,10 @@ export function CostsBands() {
             />
             <div className="mt-3 flex justify-between text-xs text-primary-foreground/85 tabular-nums">
               <span>
-                <Money usd={rateFloor} /> lowest
+                <Money amount={rateFloor} /> lowest
               </span>
               <span>
-                <Money usd={rateCeiling} /> highest
+                <Money amount={rateCeiling} /> highest
               </span>
             </div>
             <p className="mt-4 text-sm text-primary-foreground/85">
@@ -283,7 +283,7 @@ export function CostsBands() {
                 ink and has no business on this panel. */}
             <p className="mt-5 flex items-baseline gap-1.5">
               <Money
-                usd={monthly}
+                amount={monthly}
                 className="text-3xl tracking-tighter tabular-nums"
               />
               <span className="text-sm text-primary-foreground/85">
@@ -292,7 +292,7 @@ export function CostsBands() {
             </p>
             <p className="mt-2 text-sm text-primary-foreground/85 tabular-nums">
               {lessons} lessons a month at this rate. A {packLessons}-lesson
-              pack takes <Money usd={rate} /> off it.
+              pack takes <Money amount={rate} /> off it.
             </p>
           </div>
 

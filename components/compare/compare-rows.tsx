@@ -119,7 +119,7 @@ export const compareGroups: CompareGroup[] = [
         label: "Rate",
         cell: (t) => (
           <p className="text-base font-medium">
-            <Money usd={t.rate} per="hr" />
+            <Money amount={t.rate} per="hr" />
           </p>
         ),
         score: (t) => -t.rate,
@@ -138,7 +138,7 @@ export const compareGroups: CompareGroup[] = [
           <>
             <p className="text-sm font-medium">First 30 minutes free</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              a full hour comes to <Money usd={firstHour(t.rate)} />
+              a full hour comes to <Money amount={firstHour(t.rate)} />
             </p>
           </>
         ),

@@ -126,7 +126,7 @@ export function ContactClose() {
               hour, and the tutor's share is one function two other pages
               already multiply by. */}
           <p className="mt-2 text-2xl tracking-tight tabular-nums">
-            <Money usd={keptOf(lessonCost(medianRate, lessonMinutes))} />
+            <Money amount={keptOf(lessonCost(medianRate, lessonMinutes))} />
             <span className="text-sm text-muted-foreground"> a lesson</span>
           </p>
           {/* Two segments of one bar rather than two bars: the whole of what

@@ -40,7 +40,7 @@ export function DashClose() {
   // would be quoting a fifth price for the same pack.
   const { lines, total } = chargedToday(pack, tutor.rate, pack.quotedAt);
   // The saving is the negative rows, whatever the plan turns out to have.
-  const saved = lines.reduce((sum, l) => (l.usd < 0 ? sum - l.usd : sum), 0);
+  const saved = lines.reduce((sum, l) => (l.amount < 0 ? sum - l.amount : sum), 0);
 
   return (
     <section className={container}>
@@ -68,7 +68,7 @@ export function DashClose() {
           <div className="rounded-lg bg-card p-6 shadow-soft sm:p-8">
             <p className="text-sm font-medium">{pack.title}</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              With {tutor.name}, at <Money usd={tutor.rate} per="hr" />
+              With {tutor.name}, at <Money amount={tutor.rate} per="hr" />
             </p>
 
             <dl className="mt-6 flex flex-col gap-3 border-t border-border pt-6 text-sm">
@@ -80,24 +80,24 @@ export function DashClose() {
                   <dt className="text-muted-foreground">{line.label}</dt>
                   <dd
                     className={
-                      line.usd < 0 ? "tabular-nums text-primary-ink" : "tabular-nums"
+                      line.amount < 0 ? "tabular-nums text-primary-ink" : "tabular-nums"
                     }
                   >
-                    {line.usd < 0 && "−"}
-                    <Money usd={Math.abs(line.usd)} />
+                    {line.amount < 0 && "−"}
+                    <Money amount={Math.abs(line.amount)} />
                   </dd>
                 </div>
               ))}
               <div className="mt-3 flex items-baseline justify-between gap-4 border-t border-border pt-4">
                 <dt className="font-medium">Paid once</dt>
                 <dd className="text-2xl tracking-tighter tabular-nums">
-                  <Money usd={total} />
+                  <Money amount={total} />
                 </dd>
               </div>
             </dl>
 
             <p className="mt-5 text-xs text-muted-foreground">
-              <Money usd={saved} /> less than {packLessons} lessons bought one at
+              <Money amount={saved} /> less than {packLessons} lessons bought one at
               a time, and the pack does not expire.
             </p>
           </div>

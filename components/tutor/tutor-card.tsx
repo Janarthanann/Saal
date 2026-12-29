@@ -203,7 +203,7 @@ export function TutorCard({
             </p>
           </div>
           <p className="shrink-0 rounded-lg bg-accent px-2 py-1 text-sm font-medium">
-            <Money usd={tutor.rate} per="hr" />
+            <Money amount={tutor.rate} per="hr" />
           </p>
         </div>
 

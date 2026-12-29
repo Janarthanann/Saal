@@ -151,7 +151,7 @@ export function SubjectIndex({ s }: { s: SubjectIndexState }) {
               <p className="mt-1 text-sm text-muted-foreground">
                 Rates start at{" "}
                 <span className="text-foreground tabular-nums">
-                  <Money usd={from} per="hr" />
+                  <Money amount={from} per="hr" />
                 </span>
               </p>
             )}
@@ -234,7 +234,7 @@ export function SubjectIndex({ s }: { s: SubjectIndexState }) {
                       <p className="text-sm text-muted-foreground">
                         {g.items.length}{" "}
                         {g.items.length === 1 ? "subject" : "subjects"} · from{" "}
-                        <Money usd={low} per="hr" />
+                        <Money amount={low} per="hr" />
                       </p>
                     </div>
                     {/* Two across rather than three. The rail and its gap take

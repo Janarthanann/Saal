@@ -122,7 +122,7 @@ export function TutorVoices() {
                       ·
                     </span>
                     <Money
-                      usd={t.rate}
+                      amount={t.rate}
                       per="lesson"
                       className="shrink-0 tabular-nums"
                     />

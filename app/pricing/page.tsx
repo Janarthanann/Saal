@@ -12,7 +12,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "What tutoring costs",
-  description: `Tutors set their own rate, $${rateFloor} to $${rateCeiling} for a ${lessonMinutes}-minute lesson, and nothing is added on top. The six bands, the four ways to pay, and what a year of it costs.`,
+  description: `Tutors set their own rate, ₹${rateFloor} to ₹${rateCeiling} for a ${lessonMinutes}-minute lesson, and nothing is added on top. The six bands, the four ways to pay, and what a year of it costs.`,
   path: "/pricing",
 });
 

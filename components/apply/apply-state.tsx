@@ -107,13 +107,13 @@ export const defaultApplication: Application = {
 
 /** `currencyRate` is the footer control's multiplier, and the rate field is the
  *  one place on this site where money is *typed* rather than printed. Every
- *  other figure holds USD in state and converts on the way to the screen; this
+ *  other figure holds rupees in state and converts on the way to the screen; this
  *  one arrives already converted, in whatever currency the visitor is reading
- *  in, so it is divided back before it is held against a band written in USD.
+ *  in, so it is divided back before it is held against a band written in rupees.
  *
  *  Without it the field and the box beside it disagree the moment the control
  *  is touched: the band reads €31 to €53 and a typed 55 is accepted, because 55
- *  was quietly being read as dollars. Nothing on the screen looks wrong. */
+ *  was quietly being read as rupees. Nothing on the screen looks wrong. */
 export function validate(a: Application, currencyRate = 1): Errors {
   const errors: Errors = {};
   const band = bandByLevel(a.band);
@@ -130,12 +130,12 @@ export function validate(a: Application, currencyRate = 1): Errors {
   if (!a.rate.trim() || Number.isNaN(rate)) {
     errors.rate = "A rate, as a whole number. The symbol is in the box.";
   } else if (rate < band.low || rate > band.high) {
-    // A ReactNode rather than a sentence with a `$` typed into it: every price
+    // A ReactNode rather than a sentence with a `₹` typed into it: every price
     // on this site renders through <Money> so the footer's currency control can
     // move it, and an error message is not exempt from that.
     errors.rate = (
       <>
-        {band.level} runs <Money usd={band.low} /> to <Money usd={band.high} />.
+        {band.level} runs <Money amount={band.low} /> to <Money amount={band.high} />.
         Set a rate inside the band, or pick the level you actually teach.
       </>
     );

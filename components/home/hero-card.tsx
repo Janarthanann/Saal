@@ -245,7 +245,7 @@ export function HeroCard() {
     // card printing the same figure twice is a card arguing with itself. It
     // costs the price a step of size — text-sm in the grid rather than the
     // text-base it had out on the line — and buys back a label saying what the
-    // figure is, which a bare `$58/hr` never had.
+    // figure is, which a bare `₹58/hr` never had.
     //
     // It costs the photograph too. This foot is about fifty pixels taller than
     // the line it replaced, and the portrait pays for them: it takes whatever
@@ -261,7 +261,7 @@ export function HeroCard() {
         {t.city} · {modeLabel[t.mode]}
       </span>
       {/* Not three equal columns. The slot is the long value — `Thursday,
-          7:00 PM` against `1 hr` and `$46/hr` — and at even thirds it broke
+          7:00 PM` against `1 hr` and `₹46/hr` — and at even thirds it broke
           after `6:00` below about 1100px, orphaning a `PM` and growing the
           whole row a line. The slack goes to the column that needs it and the
           outer two hug their content, which also puts the price hard against
@@ -275,7 +275,7 @@ export function HeroCard() {
         <Cell label="Typical reply">{reply}</Cell>
         <Cell label="Next open slot">{t.nextSlot}</Cell>
         <Cell label="Lesson rate">
-          <Money usd={t.rate} per="hr" />
+          <Money amount={t.rate} per="hr" />
         </Cell>
       </dl>
     </div>

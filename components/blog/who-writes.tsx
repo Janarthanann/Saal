@@ -84,7 +84,7 @@ export function WhoWrites() {
                   <div aria-hidden className="my-3 w-px bg-border" />
                   <p className="flex-1 py-3">
                     <Money
-                      usd={tutor.rate}
+                      amount={tutor.rate}
                       className="block text-sm font-medium tabular-nums"
                     />
                     <span className="mt-0.5 block text-xs text-muted-foreground">

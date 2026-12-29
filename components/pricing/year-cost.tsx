@@ -38,12 +38,12 @@ export function YearCost({ band }: { band: RateBand }) {
   const parts = [
     {
       label: `A term, ${termWeeks} weeks`,
-      usd: term,
+      amount: term,
       note: `${r.week * termWeeks} lessons`,
     },
     {
       label: `${sprintLessons} lessons before an exam`,
-      usd: sprint,
+      amount: sprint,
       note: "however you space them",
     },
   ];
@@ -63,7 +63,7 @@ export function YearCost({ band }: { band: RateBand }) {
           </p>
 
           <p className="mt-10 text-5xl tracking-tighter tabular-nums sm:text-6xl">
-            <Money usd={year} />
+            <Money amount={year} />
           </p>
           {/* Long enough to read as the figure's caption rather than as two
               stubs under it, and the words added are the ones that make 36
@@ -72,7 +72,7 @@ export function YearCost({ band }: { band: RateBand }) {
           <p className="mt-4 max-w-[52ch] text-sm text-balance text-muted-foreground tabular-nums">
             {schoolYearWeeks} teaching weeks, a school year with the holidays
             out: {r.week * schoolYearWeeks} lessons at{" "}
-            <Money usd={r.perLesson} /> each, {r.week} a week of {r.length}{" "}
+            <Money amount={r.perLesson} /> each, {r.week} a week of {r.length}{" "}
             minutes.
           </p>
 
@@ -85,7 +85,7 @@ export function YearCost({ band }: { band: RateBand }) {
                 <div className="flex items-baseline justify-between gap-4">
                   <dt className="text-sm font-medium">{p.label}</dt>
                   <dd className="shrink-0 text-sm tabular-nums">
-                    <Money usd={p.usd} />
+                    <Money amount={p.amount} />
                     <span className="text-muted-foreground"> · {p.note}</span>
                   </dd>
                 </div>
@@ -96,7 +96,7 @@ export function YearCost({ band }: { band: RateBand }) {
                   <div
                     className="h-full rounded-full bg-primary/60"
                     style={{
-                      width: `${Math.min(100, (p.usd / year) * 100)}%`,
+                      width: `${Math.min(100, (p.amount / year) * 100)}%`,
                     }}
                   />
                 </div>
@@ -111,7 +111,7 @@ export function YearCost({ band }: { band: RateBand }) {
           <p className="mt-8 max-w-[52ch] text-sm text-balance text-muted-foreground tabular-nums">
             The one lever is the pack: {packLessons} billed as {packPaidLessons}
             , and a year holds {packs} of them. Take every one and{" "}
-            <Money usd={packOff} /> comes off.
+            <Money amount={packOff} /> comes off.
           </p>
         </div>
 

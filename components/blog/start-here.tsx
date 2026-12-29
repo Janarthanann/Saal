@@ -206,7 +206,7 @@ export function StartHere() {
                           ·
                         </span>
                         <Money
-                          usd={author.rate}
+                          amount={author.rate}
                           per="lesson"
                           className="shrink-0 tabular-nums"
                         />

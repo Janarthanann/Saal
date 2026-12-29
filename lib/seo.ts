@@ -211,14 +211,14 @@ export const tutorLd = (tutor: Tutor): Schema => ({
   },
   makesOffer: {
     "@type": "Offer",
-    priceCurrency: "USD",
+    priceCurrency: "INR",
     price: tutor.rate,
     // Named, because `price` on its own is a number with no unit and this
     // product's whole pricing argument is that the unit is one lesson.
     priceSpecification: {
       "@type": "UnitPriceSpecification",
       price: tutor.rate,
-      priceCurrency: "USD",
+      priceCurrency: "INR",
       unitCode: "HUR",
     },
     availability: "https://schema.org/InStock",

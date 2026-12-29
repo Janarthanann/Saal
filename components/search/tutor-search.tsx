@@ -13,7 +13,7 @@ import { ArrowRightIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
 import {
   Book02Icon,
   Clock01Icon,
-  Dollar02Icon,
+  RupeeIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
@@ -52,8 +52,8 @@ const modes: Option[] = [
 // the ceiling — so the list covers the prices the site actually quotes.
 const budgets: Option[] = [
   { value: "any", label: "Any rate" },
-  ...[40, 60, 80].map((n) => ({ value: String(n), label: `Up to $${n}/hr` })),
-  { value: "over", label: `$80/hr and up` },
+  ...[40, 60, 80].map((n) => ({ value: String(n), label: `Up to ₹${n}/hr` })),
+  { value: "over", label: `₹80/hr and up` },
 ];
 
 const topRate = Math.max(...rateBands.map((b) => b.high));
@@ -319,7 +319,7 @@ export function TutorSearch({
         <CellSelect
           srLabel="Your budget"
           heading="Your budget"
-          icon={cellIcon(Dollar02Icon)}
+          icon={cellIcon(RupeeIcon)}
           options={budgets}
           value={budget}
           onChange={setBudget}

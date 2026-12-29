@@ -194,7 +194,7 @@ export function TutorRow({
             {tutor.lessons.toLocaleString("en-US")} lessons taught
           </span>
           <span className="ml-auto text-base font-medium">
-            <Money usd={tutor.rate} per="hr" />
+            <Money amount={tutor.rate} per="hr" />
           </span>
         </div>
       </div>

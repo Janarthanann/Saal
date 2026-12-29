@@ -9,7 +9,7 @@ import { packLessons, packPaidLessons } from "./rates";
 // since the head landed there, in a `lessonTypes()` of its own with its own
 // titles, its own blurbs and its own arithmetic — `tutor.rate * packPaidLessons`
 // for the pack against this file's ten lessons less the one in ten. The two
-// agreed at $414 and would have stopped agreeing at the first edit to either,
+// agreed at ₹414 and would have stopped agreeing at the first edit to either,
 // which is the whole of why a second price list is worse than a wrong one: it
 // is right until nobody is looking.
 //
@@ -25,7 +25,7 @@ export const lessonMinutes = 50;
 
 /** The free half hour. Minutes rather than a product: the summary on the
  *  profile has always read *first thirty minutes free · any lesson after that
- *  $46/hr*, which is a discount described in two lines, and the receipt on the
+ *  ₹46/hr*, which is a discount described in two lines, and the receipt on the
  *  booking page is those two lines with the subtraction actually done. */
 export const freeMinutes = 30;
 
@@ -43,9 +43,9 @@ export const refundHours = 24;
  *  rate is quoted for.
  *
  *  Rounded here rather than at the point it is printed. `<Money>` rounds
- *  anything over ten to whole dollars, so a receipt built on unrounded figures
- *  prints rows that do not add up to their own total — $55 less $28 under a
- *  line reading $28. Rounding at the source means every row is the number it
+ *  anything over ten to whole rupees, so a receipt built on unrounded figures
+ *  prints rows that do not add up to their own total — ₹55 less ₹28 under a
+ *  line reading ₹28. Rounding at the source means every row is the number it
  *  looks like. */
 export function lessonCost(rate: number, minutes: number) {
   return Math.round((rate * minutes) / lessonMinutes);
@@ -62,9 +62,9 @@ export type Length = (typeof lessonLengths)[number];
 
 export type PlanId = "first" | "single" | "weekly" | "pack";
 
-/** One row of the receipt. A negative `usd` is a deduction and draws itself as
+/** One row of the receipt. A negative `amount` is a deduction and draws itself as
  *  one; nothing else distinguishes them. */
-export type ReceiptLine = { label: string; usd: number };
+export type ReceiptLine = { label: string; amount: number };
 
 export type Plan = {
   id: PlanId;
@@ -89,7 +89,7 @@ export type Plan = {
    *  fifth number written beside them. */
   lines: (rate: number, minutes: number) => ReceiptLine[];
   /** What is taken after today, where anything is. */
-  after?: (rate: number, minutes: number) => { usd: number; per: string };
+  after?: (rate: number, minutes: number) => { amount: number; per: string };
 };
 
 export const plans: Plan[] = [
@@ -111,12 +111,12 @@ export const plans: Plan[] = [
     unit: (m) => `${m} min`,
     quotedAt: freeMinutes,
     lines: (rate, minutes) => [
-      { label: `A ${minutes}-minute lesson`, usd: lessonCost(rate, minutes) },
+      { label: `A ${minutes}-minute lesson`, amount: lessonCost(rate, minutes) },
       {
         label: "First thirty minutes",
         // Never more than the lesson itself, or a half-hour booking would come
         // back owing the tutor money.
-        usd: -lessonCost(rate, Math.min(freeMinutes, minutes)),
+        amount: -lessonCost(rate, Math.min(freeMinutes, minutes)),
       },
     ],
   },
@@ -129,7 +129,7 @@ export const plans: Plan[] = [
     unit: (m) => `${m} min`,
     quotedAt: lessonMinutes,
     lines: (rate, minutes) => [
-      { label: `A ${minutes}-minute lesson`, usd: lessonCost(rate, minutes) },
+      { label: `A ${minutes}-minute lesson`, amount: lessonCost(rate, minutes) },
     ],
   },
   {
@@ -139,9 +139,9 @@ export const plans: Plan[] = [
     unit: (m) => `${m} min, weekly`,
     quotedAt: lessonMinutes,
     lines: (rate, minutes) => [
-      { label: "This week's lesson", usd: lessonCost(rate, minutes) },
+      { label: "This week's lesson", amount: lessonCost(rate, minutes) },
     ],
-    after: (rate, minutes) => ({ usd: lessonCost(rate, minutes), per: "wk" }),
+    after: (rate, minutes) => ({ amount: lessonCost(rate, minutes), per: "wk" }),
   },
   {
     id: "pack",
@@ -152,11 +152,11 @@ export const plans: Plan[] = [
     lines: (rate, minutes) => [
       {
         label: `${packLessons} lessons at ${minutes} minutes`,
-        usd: lessonCost(rate, minutes) * packLessons,
+        amount: lessonCost(rate, minutes) * packLessons,
       },
       {
         label: `One lesson in every ${packLessons}`,
-        usd: -lessonCost(rate, minutes) * (packLessons - packPaidLessons),
+        amount: -lessonCost(rate, minutes) * (packLessons - packPaidLessons),
       },
     ],
   },
@@ -176,7 +176,7 @@ export const promoOff = 0.1;
  *
  *  The discount is derived from the rounded subtotal rather than applied to
  *  each row, so the receipt's last three lines are always subtotal, minus
- *  discount, equals total — with no cent hiding in the rounding. */
+ *  discount, equals total — with no paisa hiding in the rounding. */
 export function chargedToday(
   plan: Plan,
   rate: number,
@@ -184,7 +184,7 @@ export function chargedToday(
   promo = false,
 ) {
   const lines = plan.lines(rate, minutes);
-  const subtotal = lines.reduce((sum, l) => sum + l.usd, 0);
+  const subtotal = lines.reduce((sum, l) => sum + l.amount, 0);
   const total = promo ? Math.round(subtotal * (1 - promoOff)) : subtotal;
 
   return { lines, subtotal, discount: subtotal - total, total };

@@ -69,7 +69,7 @@ export function SubjectCost({
             Tutors set their own rate and Saal adds nothing on top of it. These
             are the bands they set it inside, the same in every subject, and the
             lowest anyone charges to teach {subject.name} is{" "}
-            <Money usd={subject.fromRate} per="hr" />.
+            <Money amount={subject.fromRate} per="hr" />.
           </p>
 
           {/* The reference's cream container with its rows inside it, read down
@@ -99,8 +99,8 @@ export function SubjectCost({
                       {r.band.level}
                     </span>
                     <span className="mt-0.5 block text-sm text-muted-foreground tabular-nums">
-                      <Money usd={r.band.low} /> to{" "}
-                      <Money usd={r.band.high} per="hr" />
+                      <Money amount={r.band.low} /> to{" "}
+                      <Money amount={r.band.high} per="hr" />
                     </span>
                   </span>
                   {/* The reference's filled check against its grey dots. The
@@ -147,7 +147,7 @@ export function SubjectCost({
           </p>
           <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <p className="text-4xl tracking-tighter tabular-nums sm:text-5xl">
-              <Money usd={band.median} per="hr" />
+              <Money amount={band.median} per="hr" />
             </p>
             <p className="text-sm text-muted-foreground">
               what most tutors charge here

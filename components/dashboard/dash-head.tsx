@@ -131,7 +131,7 @@ export function DashHead({
                 { value: record.lessons, label: "Lessons taken" },
                 { value: record.hours, label: "Hours at the table" },
                 {
-                  value: <Money usd={record.paid} />,
+                  value: <Money amount={record.paid} />,
                   label: `Paid since ${record.since}`,
                 },
               ].map((f) => (
@@ -270,7 +270,7 @@ function NextCard({
           <div className="flex items-center justify-between gap-3">
             <dt className="text-muted-foreground">What it costs</dt>
             <dd className="font-medium tabular-nums">
-              {cost === 0 ? "Free" : <Money usd={cost} />}
+              {cost === 0 ? "Free" : <Money amount={cost} />}
             </dd>
           </div>
         </dl>

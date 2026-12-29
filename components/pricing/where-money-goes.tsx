@@ -11,7 +11,7 @@ export function WhereMoneyGoes({ band }: { band: RateBand }) {
   const take = Math.round(rate * saalTake);
 
   // `note` is a node rather than a string because one of the three has a price
-  // in it, and a `$` typed into a template literal is a figure the footer's
+  // in it, and a `₹` typed into a template literal is a figure the footer's
   // currency control cannot move.
   const figures: {
     value: ReactNode;
@@ -24,7 +24,7 @@ export function WhereMoneyGoes({ band }: { band: RateBand }) {
     note: ReactNode;
   }[] = [
     {
-      value: <Money usd={rate} />,
+      value: <Money amount={rate} />,
       label: "What the tutor asks",
       note: `Set by them. ${band.level} sits here today.`,
     },
@@ -36,7 +36,7 @@ export function WhereMoneyGoes({ band }: { band: RateBand }) {
     // screen reader and the claim is not.
     {
       lead: "=",
-      value: <Money usd={rate} />,
+      value: <Money amount={rate} />,
       label: "What you pay",
       note: "The same number. No fee, no membership, nothing at the checkout.",
     },
@@ -46,7 +46,7 @@ export function WhereMoneyGoes({ band }: { band: RateBand }) {
       label: "What Saal keeps",
       note: (
         <>
-          <Money usd={take} /> of a lesson at this band, from their side, after
+          <Money amount={take} /> of a lesson at this band, from their side, after
           it happens.
         </>
       ),
@@ -115,7 +115,7 @@ export function WhereMoneyGoes({ band }: { band: RateBand }) {
       <p className="mt-12 max-w-[58ch] text-sm text-muted-foreground">
         So a {band.level.toLowerCase()} tutor keeps{" "}
         <span className="font-medium text-foreground">
-          <Money usd={rate - take} />
+          <Money amount={rate - take} />
         </span>{" "}
         of a median lesson, and nothing of a first half hour. Their side of the
         arithmetic is on{" "}

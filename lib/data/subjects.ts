@@ -1,7 +1,7 @@
 import type { Subject, TestPrep } from "./types";
 
 // Twelve academic subjects and four tests. Counts and starting rates sit inside
-// the $20–65 band the studied US marketplaces quote, so nothing on the page
+// the ₹20–65 band the studied marketplaces quote, so nothing on the page
 // argues with a buyer who has just come from one of them.
 export const subjects: Subject[] = [
   {

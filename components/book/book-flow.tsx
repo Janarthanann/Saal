@@ -117,7 +117,7 @@ export function BookFlow({
                       "Confirm the booking"
                     ) : (
                       <span>
-                        Pay <Money usd={total} /> and book
+                        Pay <Money amount={total} /> and book
                       </span>
                     )
                   ) : (
