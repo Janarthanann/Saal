@@ -1,0 +1,1161 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* `dark:` follows the class next-themes puts on <html>, not the visitor's
+   system setting: the template opens light whatever the system says, and the
+   toggle in the header is the one way into the dark half. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  /* The heading half of the pair. Undeclared by default, and the fallback is
+     what makes "one family" the resting state: nothing sets --font-heading, so
+     every heading resolves to whatever --font-sans is at that element. A
+     project that pairs sets the variable once, in :root or on the switch's
+     wrapper, and the base rule below carries the rest of the face's row with
+     it. */
+  --font-heading: var(--font-heading, var(--font-sans));
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  /* Two colours that keep their value in both halves, and the step a control
+     floating on a photograph hovers to. Their values are in :root. */
+  --color-fixed-dark: var(--fixed-dark);
+  --color-fixed-light: var(--fixed-light);
+  --color-photo-lift: var(--photo-lift);
+  --color-photo-lift-deep: var(--photo-lift-deep);
+  /* The pastel register and the two drawn colours, registered so a section
+     writes `bg-sage text-sage-ink` and never an arbitrary value. The reasoning
+     for their existence is above :root. */
+  --color-primary-soft: var(--primary-soft);
+  --color-marker: var(--marker);
+  --color-sage: var(--sage);
+  --color-sage-ink: var(--sage-ink);
+  --color-butter: var(--butter);
+  --color-butter-ink: var(--butter-ink);
+  --color-peach: var(--peach);
+  --color-peach-ink: var(--peach-ink);
+  --color-peach-deep: var(--peach-deep);
+  --color-sky: var(--sky);
+  --color-sky-ink: var(--sky-ink);
+  /* The mix is inline here rather than behind a --chip variable on :root. A
+     var() nested inside a custom property is substituted where that property
+     is *declared*, so --chip would have been resolved once against :root's
+     primary and its resolved value inherited — a wrapper overriding the hue
+     or the alpha below would have changed nothing. Written here, @theme
+     inline puts the expression into the utility itself, where it resolves
+     against the element that uses it. */
+  --color-chip: color-mix(
+    in oklab,
+    var(--primary) var(--chip-alpha),
+    transparent
+  );
+  /* The same chip, already composited onto the card rather than left
+     transparent — for the one place it is drawn over a photograph. An alpha
+     fill takes whatever is behind it, so a 10% brand laid on a portrait is
+     the portrait, and the ink on top of it is legible or not depending on
+     the crop. Mixed against --card because that is the surface the chip is
+     the colour of everywhere else: the two land on the same value, and only
+     one of them survives a photograph. */
+  --color-chip-solid: color-mix(
+    in oklab,
+    var(--primary) var(--chip-alpha),
+    var(--card)
+  );
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@theme {
+  /* The corner every control wears, through one class: `rounded-control` on
+     buttons, the select trigger, inputs, chips, tabs and the header's scrolled
+     bar. calc(infinity * 1px) is what Tailwind's own rounded-full resolves to,
+     so this ships as the pill the style has always drawn.
+
+     It is the second knob a buyer turns, after the hue — move this line and
+     every control on the site changes register at once. The useful band is 0
+     to about 13px plus the pill: a 40px control has room for a corner up to a
+     third of its height, which is why this is a token of its own and not a
+     rung off --radius. */
+  --radius-control: calc(infinity * 1px);
+
+  /* Softer than Tailwind's shadow-*, which puts a 10% black edge directly under
+     the element and reads as a hard line on surfaces this close to white.
+
+     Each one opens with a hairline ring so the edge is drawn by the shadow
+     itself — that is what lets a raised thing keep a defined edge without a
+     separate border darkening it. Then a wide, low-opacity spread does the
+     lifting.
+
+     Tinted with --foreground rather than pure black: the palette runs at hue
+     214, and a pure-black shadow reads flat and dead against a cool near-white
+     the way a neutral one read cold against the warm ground this replaced.
+
+     Written through three variables rather than as colours, because Tailwind
+     copies a shadow's value into the utility when it builds: a `.dark` block
+     can only reach a shadow through a var() the copy still carries. In :root
+     the edge is the foreground at 1.5% and the depth is 1; the dark half
+     turns the edge into a faint light line — the one cue still visible on a
+     near-black ground — and multiplies the spread. */
+  --shadow-soft:
+    0 0 0 1px var(--shadow-edge),
+    0 2px 6px -2px hsl(var(--shadow-ink) / calc(0.05 * var(--shadow-depth))),
+    0 6px 16px -6px hsl(var(--shadow-ink) / calc(0.06 * var(--shadow-depth)));
+  --shadow-soft-lg:
+    0 0 0 1px var(--shadow-edge),
+    0 8px 24px -6px hsl(var(--shadow-ink) / calc(0.08 * var(--shadow-depth))),
+    0 24px 48px -24px hsl(var(--shadow-ink) / calc(0.1 * var(--shadow-depth)));
+
+  /* A rung below `xs`, added on purpose. The licence card in "What verified
+     means" is a facsimile of a driver's licence, and the caps line above the
+     name is the one piece of type on the page whose job is to look like
+     printing on a card rather than like the site's own voice — 12px reads as
+     UI, 10px reads as a document. Declared here, and registered in
+     type-check.py's NAMED list, so it is a step the scale owns and the census
+     counts, not an arbitrary value written past the floor at one call site. */
+  --text-2xs: 10px;
+  --text-2xs--line-height: calc(14 / 10);
+
+  --animate-marquee: marquee 40s linear infinite;
+
+  /* A pin's ring: grows to twice the dot and fades, once every three seconds,
+     each pin on its own delay so the map breathes rather than blinks. */
+  --animate-pulse-ring: pulse-ring 3s ease-out infinite;
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    70%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  /* The write-up's flow, in the home page's lesson bento: one glow runs down
+     the middle — pill, dot, middle source, table — and one down each side
+     branch, all at 140px a second, so the side ones reach the table later
+     because their road is longer. Only `transform` and `opacity` move, on
+     glows clipped to the lines by a mask, which is the loop the drawn layer
+     allows; the lines' own dash offset would repaint every frame. The two side
+     glows share one keyframe and the right one is mirrored.
+
+     `cqw` across and pixels down, because the drawing stretches sideways with
+     its cell and never vertically. The stops are the branch curve walked at
+     equal arc length, which is what keeps the speed even round the bend. */
+  --animate-flow-trunk: flow-trunk 2.8s linear infinite;
+  --animate-flow-branch: flow-branch 2.8s linear infinite;
+
+  @keyframes flow-trunk {
+    0% {
+      transform: translate(calc(50cqw - 22px), 6px);
+      opacity: 0;
+    }
+    4% {
+      opacity: 1;
+    }
+    48.2% {
+      transform: translate(calc(50cqw - 22px), 195px);
+      opacity: 1;
+    }
+    50.2%,
+    100% {
+      transform: translate(calc(50cqw - 22px), 195px);
+      opacity: 0;
+    }
+  }
+  @keyframes flow-branch {
+    0%,
+    11.5% {
+      transform: translate(calc(50cqw - 22px), 51px);
+      opacity: 0;
+    }
+    15.7% {
+      transform: translate(calc(47.73cqw - 22px), 61.4px);
+      opacity: 1;
+    }
+    20.0% {
+      transform: translate(calc(44.85cqw - 22px), 66.2px);
+    }
+    24.3% {
+      transform: translate(calc(41.88cqw - 22px), 69.3px);
+    }
+    28.6% {
+      transform: translate(calc(38.9cqw - 22px), 71.6px);
+    }
+    32.8% {
+      transform: translate(calc(35.92cqw - 22px), 73.8px);
+    }
+    37.1% {
+      transform: translate(calc(32.94cqw - 22px), 76.3px);
+    }
+    41.4% {
+      transform: translate(calc(29.99cqw - 22px), 79.6px);
+    }
+    45.6% {
+      transform: translate(calc(27.12cqw - 22px), 84.5px);
+    }
+    49.9% {
+      transform: translate(calc(24.56cqw - 22px), 93.1px);
+    }
+    54.2% {
+      transform: translate(calc(23.38cqw - 22px), 108px);
+    }
+    76.4% {
+      transform: translate(calc(23.38cqw - 22px), 195px);
+      opacity: 1;
+    }
+    78.4%,
+    100% {
+      transform: translate(calc(23.38cqw - 22px), 195px);
+      opacity: 0;
+    }
+  }
+
+  /* The drawn arrow drawing itself on a loop — the stroke {08} draws once on
+     arrival (`draw-stroke`, below), kept going: drawn, held, faded, drawn
+     again. Not that animation repeated, because a dash offset looped forever
+     repaints every frame, which the drawn layer refuses; `transform` and
+     `opacity` only, on fills showing through masks cut to the stroke.
+
+     Two fills, because the arrival draws the curl and then the head. The
+     curl's fill is a half-plane turning about the point the curl is a quarter
+     circle round, so an angle swept is a length drawn and the ink runs in the
+     pen's order; it covers the curl in 0.3s, as fast as the arrival's easing
+     gets through the first three quarters of the stroke. The head's fill grows
+     out of the tip after that, on the slow tail of the same easing, and both
+     are home at 1.05s — the arrival's 150ms wait plus its 900ms. */
+  --animate-arrow-curve: arrow-curve 3.6s linear infinite;
+  --animate-arrow-head: arrow-head 3.6s linear infinite;
+
+  @keyframes arrow-curve {
+    0%,
+    4% {
+      transform: rotate(3deg);
+      opacity: 1;
+      animation-timing-function: var(--ease-arrive);
+    }
+    12.5%,
+    80% {
+      transform: rotate(-96deg);
+      opacity: 1;
+      animation-timing-function: ease-in-out;
+    }
+    91%,
+    100% {
+      transform: rotate(-96deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes arrow-head {
+    0%,
+    11% {
+      transform: scale(0);
+      opacity: 1;
+      animation-timing-function: var(--ease-answer);
+    }
+    29%,
+    80% {
+      transform: scale(1);
+      opacity: 1;
+      animation-timing-function: ease-in-out;
+    }
+    91%,
+    100% {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+
+  /* The hero pager's dwell: the bar under the tutor showing fills left to
+     right, and reaching the end is what advances the carousel — the component
+     listens for animationend rather than running a timer of its own, so the
+     fill and the photograph can never disagree about where they are. Pausing
+     the animation therefore pauses the carousel, which is the whole of how
+     hover, keyboard focus and prefers-reduced-motion stop it.
+
+     Six seconds because the card under the photograph carries a name, a
+     headline, a city and a rate; five is Instagram's number for a story with
+     nothing to read under it. Change it here — the same place --animate-marquee
+     keeps its forty. */
+  --animate-dwell: dwell 6s linear forwards;
+
+  @keyframes dwell {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  /* Each item carries its own trailing space as padding rather than flex gap,
+     so two copies measure exactly 2× one copy and -50% loops seamlessly. */
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Motion: four curves and five lengths, named for what the motion is doing.
+   Every transition on the site reads one of these, so the whole feel moves
+   from here — make it snappier by shortening `answer` and `spring`, calmer by
+   lengthening `arrive`.
+
+     answer  the page responding to a pointer: hover, press-in, a chevron
+             turning, a popup closing. Quintic ease-out, so it is perceptually
+             done in a third of its length and never reads as lag.
+     spring  a press released, a menu or popover opening. A damped spring
+             (ζ 0.6) sampled into linear(), overshooting about 9% of the
+             distance — a 3% press comes back 0.3% past rest, which is felt
+             rather than seen. No library.
+     sheet   something sliding over the page: a drawer, a sheet, its overlay.
+     morph   the header changing shape on the first scroll.
+     arrive  a section revealed once on scroll, and a drawn stroke drawing
+             itself. Cubic rather than quintic: an arrival nobody is waiting
+             on rides the distance out.
+
+   `static` so every variable ships whether or not a utility uses it — the
+   reveal and `press` below read them as plain var()s. */
+@theme static {
+  --ease-answer: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: linear(0, 0.058, 0.196, 0.372, 0.553, 0.717, 0.853, 0.957, 1.028, 1.071, 1.091, 1.094, 1.086, 1.072, 1.055, 1.038, 1.023, 1.011, 1.002, 0.996, 0.992, 0.991, 0.991, 0.992, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-arrive: cubic-bezier(0.33, 1, 0.68, 1);
+
+  --duration-answer: 200ms;
+  --duration-spring: 450ms;
+  --duration-sheet: 450ms;
+  --duration-morph: 700ms;
+  --duration-arrive: 900ms;
+
+  /* A bare `transition-colors` reads these, so a transition nobody gave a
+     length still answers like every other one on the page. */
+  --default-transition-duration: var(--duration-answer);
+  --default-transition-timing-function: var(--ease-answer);
+}
+
+/* Tailwind has no theme namespace for durations, so each length is its own
+   utility, written the way Tailwind's `duration-*` is: the custom property
+   tw-animate-css reads for an enter or exit, and the transition's own. */
+@utility duration-answer {
+  --tw-duration: var(--duration-answer);
+  transition-duration: var(--duration-answer);
+}
+@utility duration-spring {
+  --tw-duration: var(--duration-spring);
+  transition-duration: var(--duration-spring);
+}
+@utility duration-sheet {
+  --tw-duration: var(--duration-sheet);
+  transition-duration: var(--duration-sheet);
+}
+@utility duration-morph {
+  --tw-duration: var(--duration-morph);
+  transition-duration: var(--duration-morph);
+}
+@utility duration-arrive {
+  --tw-duration: var(--duration-arrive);
+  transition-duration: var(--duration-arrive);
+}
+
+/* The pressed state of a control: it sinks 3% while held and springs back on
+   release. Pressing in answers at once; letting go takes the spring, because
+   the transition used on the way out of :active is the resting one. A menu
+   trigger stays put — the popup anchored to it would move with it — and a
+   locked control has nothing to answer. Anything larger than a control does
+   not shrink; it moves its fill one rung down with `active:bg-*` instead. */
+@utility press {
+  transition:
+    scale var(--duration-spring) var(--ease-spring),
+    color var(--duration-answer) var(--ease-answer),
+    background-color var(--duration-answer) var(--ease-answer),
+    border-color var(--duration-answer) var(--ease-answer),
+    box-shadow var(--duration-answer) var(--ease-answer),
+    opacity var(--duration-answer) var(--ease-answer);
+
+  &:active:not(:disabled, [aria-disabled="true"], [aria-haspopup]) {
+    scale: 0.97;
+    transition-duration: var(--duration-answer);
+    transition-timing-function: var(--ease-answer);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      scale: none;
+    }
+  }
+}
+
+/* ── Soft Neutral ──────────────────────────────────────────────
+   Same variables shadcn generates, different values. HSL because
+   the per-project knob is a hue rotation.
+
+   THE NEUTRALS ARE SLATE, NOT WARM
+
+   The whole grey ramp runs at hue 214 — components.json says
+   "baseColor": "slate" and this file is what makes that true at
+   runtime. It replaces the starter's hue 30. The rung saturations are
+   9/7/7/7 rather than 8/6/6/6, which is the same tint strength read
+   the other way round: a blue carries less luminance than a warm grey
+   at the same HSL lightness, so an identical saturation reads as a
+   wider step down from the page. --secondary is the rung that runs
+   out of whisper first and 7 is where it lands, at 1.199 against a
+   1.20 ceiling. The page itself goes the other way — 60% rather than
+   25% — because at L99 a blue needs that much saturation to register
+   as a tint at all. Ladder distances are untouched: 2.5, 5, 6, 8.
+
+   A warm paper ground at hue 38 stood in for this ramp for a while,
+   on the argument that a slate page carries no warmth. It was sent
+   back: the warmth now comes from the pastel register below rather
+   than from the chrome, which is where colour belongs.
+
+   THE PAGE IS NEUTRAL, AND IT IS ONE POINT UNDER WHITE
+
+   hsl(0 0% 99%) — rgb(252 252 252), no hue at all. Two decisions,
+   and they are separate.
+
+   Neutral rather than tinted: the slate ramp read blue at page size
+   and the warm one read cream, so the page carries neither and the
+   rungs below it keep the slate the components were built on. What
+   colour there is comes from the pastel register and the brand hue,
+   which is where this style puts it.
+
+   99 rather than 100, and that single point is the whole top rung.
+   --card is #fff and cannot go above the page, so on a page at 100
+   the two are the same colour: a card measures 1.000, which is not a
+   whisper, it is nothing, and bg-card stops meaning anything. At 99
+   it measures 1.026 and the rung is back. Every palette in this house
+   sits a point under white for that reason, and palette-check.py
+   fails outright on a page at 100 — on the first rule in the chain,
+   so responsive-check and seo-check never run behind it.
+
+   The rungs are the page minus their distance: 2.5, 5, 6 and 7.5,
+   landing at 1.055, 1.112, 1.143 and 1.184. The last is 7.5 rather
+   than the 8 this file used to carry, which is the number the switch
+   uses on every ground — 8 from a page this light clears the 1.20
+   ceiling and stops whispering.
+
+   The card's 1.026 is a quarter of a whisper, so it is real but it
+   does not hold an edge on its own. Every card, sheet and panel takes
+   exactly one cue: a hairline where it rests, one of the two soft
+   shadows where it has left the surface, or bg-accent instead of
+   bg-card where the block is content rather than an object. One of
+   the three, never two, never none. And a hover that moves a card to
+   bg-background moves it one point; below the page the step worth
+   having is bg-accent.
+
+   THE PASTEL REGISTER
+
+   Four tints at L92–94 with a dark ink of the same hue — sage,
+   butter, peach, sky — and they are outside the whisper band on
+   purpose. They sat at L88–91 first and read a step too heavy as
+   chips; three points of lightness is what took them from paint to
+   paper. The ladder's rungs are chrome: they separate a rail from
+   a page and must not be seen doing it. These are colour, and they go
+   where colour is allowed to be seen: the well behind a subject's
+   glyph, a chip, a sticker on a photograph, a node on a route. Never a
+   button, never a border, never the page. The ink is the only thing
+   that may sit on them, so each pair is measured as ink-on-fill:
+   sage 8.1, butter 7.3, peach 7.6, sky 8.6, all on their own tint.
+
+   Two more colours are drawn, not filled. --primary-soft is the brand
+   hue at L60, a green a pen would leave: the scribble under a word,
+   the ring around one, the arrow to a panel, a pin on the map. It is
+   never ink, since it reads 2.2 on the page. --marker is a
+   highlighter, the one colour on the page that is not the brand's,
+   and it is allowed for one reason: it goes behind a word, the way a
+   highlighter goes over one, and nowhere else. One highlighted word a
+   section, at most.
+
+   THE BRAND HUE
+
+   hsl(158 45% 30%), a forest green, chosen against the US tutoring
+   category rather than picked off a swatch. That category
+   splits two ways — Superprof and Preply sit in coral, Learner and
+   Varsity in indigo — so both crowded ends are colours to stay off,
+   and a green sits between them. It began as a spruce at 164/45/28
+   and was settled a step yellower and a shade lighter off the switch,
+   with the whole home page standing on it.
+
+   On a slate page the hue carries the trust half of "warm and
+   trustworthy" and the pastel register carries the warm half; the
+   chrome carries neither, which is the point of chrome.
+
+   It is the one knob a buyer turns. Rotate it across --primary,
+   --ring, --chart-1..3 and the two --sidebar-* and the page restyles;
+   nothing else in this file is brand-specific.
+
+   Measured against this palette: white on it reads 6.00, it reads
+   5.85 against the page and 6.00 on a card, and its /10 chip lands
+   1.150 on a card — inside the whisper band — with the hue itself
+   reading 5.21 as ink on that chip. All four clear, which is why the
+   alpha below is /10 rather than the /6 a near-black needs.
+
+   Unlike the near-black the starter ships, a mid-lightness hue can
+   point at things, so the colour budget has somewhere to go: the
+   primary action, the verified mark, the rating stars and the chart
+   ramp. It still has to stay under the ~5% ceiling — chrome does not
+   get to use it just because it exists.
+
+   The page is the top of the surface ladder and every other rung is
+   a distance below it: soft tint 2.5, border 5, muted 6, secondary
+   7.5. Move --background and every one of them moves with it, or the
+   components keyed to the page stop separating. Checked by
+   scripts/palette-check.py in the skill.
+
+   --radius is 1.5rem so that rounded-lg lands on 24px (containers)
+   and rounded-sm on ~14px (rows inside a card). This shadcn version
+   derives the radius scale by multiplication, so check the
+   @theme inline block above before changing it.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --radius: 1.5rem;
+
+  /* Geist's row from the per-face table in the skill's setup notes, bound once
+     here so that `font-medium` means the emphasis step of whatever face is
+     loaded, `tracking-tight` means as much tightening as that face needs, and a
+     display line that wraps clears its own descenders. Swapping the face is the
+     import in layout.tsx and these three numbers; no component changes. */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --tracking-tight: -0.025em;
+  --tracking-tighter: -0.05em;
+  --leading-display: 1;
+  --text-5xl--line-height: var(--leading-display);
+  --text-6xl--line-height: var(--leading-display);
+  --text-7xl--line-height: var(--leading-display);
+
+  /* The heading face's own row. Same four numbers, read by the base rule that
+     scopes them to h1–h6 and .font-heading, so a pair carries two rows rather
+     than one and neither face is set with the other's tracking.
+
+     The pair is Plus Jakarta Sans over Geist, picked off the switch's heading
+     row with the home page settled on it. Jakarta is a rounder grotesque than
+     Geist with a taller x-height, so a heading in it reads a touch friendlier
+     at the same size without leaving the family the body is set in; a serif
+     (Newsreader) stood here for a while and read as a book where the page
+     wanted a product. The row is Jakarta's from the per-face table: Geist's
+     tracking, and the two weights a step up, since its 400 is lighter than
+     Geist's. Swapping the pair back to one family is these six lines. */
+  --font-heading: var(--font-plus-jakarta-sans);
+  --heading-weight-normal: 500;
+  --heading-weight-medium: 600;
+  --heading-tracking-tight: -0.025em;
+  --heading-tracking-tighter: -0.05em;
+  --heading-leading-display: 1;
+
+  --secondary: hsl(214 7% 91.5%);
+  --secondary-foreground: hsl(215 28% 10%);
+  --muted: hsl(214 7% 93%);
+  --muted-foreground: hsl(215 14% 40%);
+  --background: hsl(0 0% 99%);
+  --accent: hsl(214 9% 96.5%);
+  --accent-foreground: hsl(215 28% 10%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(215 28% 10%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(215 28% 10%);
+
+  --foreground: hsl(215 28% 10%);
+
+  --sage: hsl(160 28% 94%);
+  --sage-ink: hsl(164 45% 22%);
+  --butter: hsl(46 85% 92%);
+  --butter-ink: hsl(36 60% 26%);
+  --peach: hsl(18 80% 93%);
+  --peach-ink: hsl(14 55% 30%);
+  /* The warm mid-tone, and the hole it fills is structural rather than
+     decorative. Every pastel here sits at L92–94 and every ink it pairs with
+     at L22–30, so a ramp drawn between the two runs a very pale colour
+     straight into a dark one — and on the warm half it loses the hue on the
+     way, because peach-ink is a brown and butter-ink an olive. Green and blue
+     never needed the step (sage-ink is still a green, sky-ink still a blue)
+     and the brand already owns one in --primary-soft. This is that step for
+     the warm family: hue 22 at L64, close enough to peach to read as the same
+     colour deepened, saturated enough not to turn to mud between them.
+     Drawn rather than filled, like --primary-soft and --marker beside it — it
+     has no ink of its own, because nothing is meant to be set on top of it. */
+  --peach-deep: hsl(22 92% 64%);
+  --sky: hsl(206 60% 94%);
+  --sky-ink: hsl(212 50% 28%);
+  --marker: hsl(50 96% 74%);
+  --primary-soft: hsl(158 34% 60%);
+
+  --primary: hsl(158 45% 30%);
+  --primary-foreground: hsl(0 0% 100%);
+
+  /* The hue read rather than filled, and it is the same green as --primary
+     because this one is dark enough to do both jobs: 6.4 on the page, where a
+     brand light enough to fill a button usually is not.
+
+     The two are still separate tokens, and the value is written out rather than
+     aliased, because rotating the hue is the one thing this palette is built to
+     let you do. A lighter brand can be filled or read but not both — filled it
+     disappears against near-white, read it drops under the 4.5:1 floor. When
+     that day comes you darken this one line and every `text-primary-ink` on the
+     site follows, with no button on it changing colour. */
+  --primary-ink: hsl(158 45% 30%);
+
+  /* The brand-hued chip, as a token rather than a bg-primary/10 written out in
+     every component. How far that alpha travels depends on how dark the primary
+     is: /10 of the reference green lands 1.150 against a card and whispers, /10
+     of a near-black primary lands 1.216 — past the band and a deeper step than
+     the well itself. So the alpha is the variable, and a palette that changes
+     the hue changes it too. This palette *is* the near-black one, so it takes
+     the thinner alpha: /6 reads 1.122 on a card. The mix itself lives in the
+     @theme block above, for the reason written there. */
+  --chip-alpha: 10%;
+  --destructive: hsl(4 62% 40%);
+
+  --border: hsl(214 7% 94%);
+  /* The field edge, and the only line on the page allowed to be seen from
+     across the room — --border is the hairline between two surfaces and reads
+     at 1.15 on a card, which is not an edge you would try to type inside. This
+     one wants to be found without being drawn: 1.29 on a card, a clear step up
+     from the hairline and a clear step down from a rule. It also has to hold
+     against --accent, since the filter rail closes its groups with it. */
+  --input: hsl(214 10% 89%);
+  --ring: var(--primary-ink);
+
+  /* 1 to 3 are the brand hue at three lightnesses, derived the way the
+     switch derives them: 45/28, then −5 saturation and +12 lightness,
+     then −11 and +24. 4 and 5 stay slate grey, because a five-series
+     chart drawn entirely in one hue stops separating at the fourth
+     step and this palette has greys that do not. */
+  --chart-1: hsl(158 45% 30%);
+  --chart-2: hsl(158 40% 42%);
+  --chart-3: hsl(158 34% 54%);
+  --chart-4: hsl(214 7% 72%);
+  --chart-5: hsl(214 7% 85%);
+
+  --sidebar: hsl(214 7% 91.5%);
+  --sidebar-foreground: hsl(215 28% 10%);
+  --sidebar-primary: hsl(158 45% 30%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(214 7% 94%);
+  --sidebar-accent-foreground: hsl(215 28% 10%);
+  --sidebar-border: hsl(214 7% 92%);
+  --sidebar-ring: hsl(158 45% 30%);
+
+  /* Two colours that stay put when the mode changes, for what is not a page
+     surface: a photograph's scrim and the type on it, a device's hardware. A
+     photograph darkened for white type needs the same darkening in both
+     halves, where `bg-foreground/70 text-background` would turn it into a pale
+     wash in the dark one. The page's own ink and ground, written out because a
+     var() here would follow the mode. */
+  --fixed-dark: hsl(215 28% 10%);
+  --fixed-light: hsl(0 0% 99%);
+
+  /* A card-coloured control floating on a photograph — a chip, a select pill,
+     a save heart — hovers one rung down in the light half, where it is white
+     against a picture far darker than it. In the dark half its face is
+     already inside the picture's range and any step can sink it into the lit
+     part of one, so the .dark block holds the face and the cast answers.
+     `photo-lift` is a pill's step, `-deep` a small icon control's. */
+  --photo-lift: var(--muted);
+  --photo-lift-deep: var(--secondary);
+
+  /* The two shadows' colours — see `--shadow-soft` in @theme. */
+  --shadow-ink: 215 28% 10%;
+  --shadow-edge: hsl(215 28% 10% / 0.015);
+  --shadow-depth: 1;
+}
+
+/* ── The dark half ─────────────────────────────────────────────
+   One near-black ladder, measured rather than inverted, on the same slate
+   the light half's rungs run at. Tint does not invert: below the page there
+   is no room left on a near-black ground, so every rung is a distance *above*
+   it — the card nearest, then the whisper tint, the hairline, the resting row
+   and the deepest well — and the same names keep their order. Steps are wider
+   than the light half's, because near black the contrast formula moves
+   slowly: card on page reads 1.08, the well 1.42. Hairlines carry what
+   shadows no longer can.
+
+   Each rung holds the luminance of the house ladder's, turned to hue 214, so
+   every ratio the ladder was measured at survives the turn.
+
+   The forest green, lifted for a near-black page: the fill is the lightest
+   that still holds white type at 4.6, and the ink — links, focus, the rating
+   stars, chart-1 — is the hue at 72%. Its chip takes a larger share, 24%, so
+   its disc still sits off the dark card.
+
+   The pastel register is a tint of its hue over the page rather than a pale
+   step: a L93 fill on near-black is a lit panel, not a whisper. Each mixes
+   the matching Tailwind 400 into the ground at 11%, and its ink rises to the
+   300 step, so a `bg-sage text-sage-ink` chip is the same class string in
+   both halves. */
+.dark {
+  color-scheme: dark;
+
+  --background: hsl(214 7% 8.5%);
+  --foreground: hsl(215 16% 93.5%);
+  --card: hsl(214 7% 12%);
+  --card-foreground: hsl(215 16% 93.5%);
+  --popover: hsl(214 7% 13%);
+  --popover-foreground: hsl(215 16% 93.5%);
+  --accent: hsl(214 8% 14%);
+  --accent-foreground: hsl(215 16% 93.5%);
+  --border: hsl(214 7% 16.5%);
+  --muted: hsl(214 7% 17.5%);
+  --muted-foreground: hsl(214 10% 67%);
+  --secondary: hsl(214 7% 20%);
+  --secondary-foreground: hsl(215 16% 93.5%);
+  --input: hsl(214 8% 30%);
+
+  --primary: hsl(158 45% 35%);
+  --primary-ink: hsl(158 45% 72%);
+  --primary-foreground: hsl(0 0% 100%);
+  --chip-alpha: 24%;
+  --photo-lift: var(--card);
+  --photo-lift-deep: var(--card);
+  --chart-1: hsl(158 45% 72%);
+  --chart-2: hsl(158 40% 60%);
+  --chart-3: hsl(158 34% 48%);
+  --chart-4: hsl(214 7% 41%);
+  --chart-5: hsl(214 7% 26.5%);
+
+  --sage: color-mix(in oklab, var(--color-emerald-400) 11%, var(--background));
+  --sage-ink: var(--color-emerald-300);
+  --butter: color-mix(in oklab, var(--color-amber-400) 11%, var(--background));
+  --butter-ink: var(--color-amber-300);
+  --peach: color-mix(in oklab, var(--color-orange-400) 11%, var(--background));
+  --peach-ink: var(--color-orange-300);
+  --sky: color-mix(in oklab, var(--color-sky-400) 11%, var(--background));
+  --sky-ink: var(--color-sky-300);
+  --destructive: hsl(4 72% 66%);
+
+  --sidebar: hsl(214 7% 20%);
+  --sidebar-foreground: hsl(215 16% 93.5%);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: hsl(214 7% 17%);
+  --sidebar-accent-foreground: hsl(215 16% 93.5%);
+  --sidebar-border: hsl(214 7% 18.5%);
+  --sidebar-ring: var(--primary-ink);
+
+  --shadow-ink: 0 0% 0%;
+  --shadow-edge: hsl(0 0% 100% / 0.06);
+  --shadow-depth: 5;
+}
+
+/* An inverted band — `bg-foreground text-background`, the closing calls, the
+   404, the author panel, the auth screen's quote side — wears `slab`. In the
+   light half it changes nothing. In the dark half the two inks it is built
+   from would make it a lit panel on a black page, so they are rebound under
+   it: the band becomes a raised dark rung, and everything inside that reads
+   --background (a light button, a /15 hairline, a /70 line of copy) comes out
+   right without a `dark:` of its own. */
+.dark .slab {
+  --foreground: hsl(214 7% 17.5%);
+  --background: hsl(215 16% 93.5%);
+  /* A card set on the band floats above it, as a white card floats on the
+     dark band in the light half — one rung up from the band, not the page's
+     card, which would read as a hole cut into it. */
+  --card: hsl(214 7% 22%);
+  --popover: hsl(214 7% 23%);
+}
+
+@layer base {
+  /* Every focusable thing gets a visible ring, once, rather than a utility
+     repeated on fifty-six elements. The offset is the point: this style's
+     controls are pills, and a ring drawn flush against a rounded-full edge
+     disappears into it — which quality-floor.md names as the one focus case
+     that actually fails here. shadcn's controls set `outline-none` in their own
+     base and keep their generated ring, so they opt out of this and nothing is
+     drawn twice. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans font-normal;
+  }
+}
+
+@layer base {
+  /* The header is sticky, so anchors need somewhere to land. */
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  /* The heading face reaches every heading without a utility at the call site,
+     and .font-heading carries it to the display type that is not a heading
+     element — a stat figure, a pull quote, a price.
+
+     The weight and tracking variables are re-declared rather than the
+     properties themselves, because that is what keeps `font-medium` and
+     `tracking-tight` in a component meaning *this face's* emphasis step and
+     *this face's* tightening. font-weight is also set outright: a display
+     heading carries no weight utility at all, so without it the heading would
+     inherit the body face's number through html.
+
+     Plain element selectors rather than :where(). Preflight ships
+     `h1…h6 { font-weight: inherit }`, which at 0,0,1 beats a zero-specificity
+     rule and leaves every display heading on the body face's weight — the
+     variables above still land, so the miss reads as "the pair half works and
+     the other half does not". Nothing is lost by the specificity: base loses
+     to the utilities layer whatever the selector, so a `font-medium` at the
+     call site still wins. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-heading {
+    font-family: var(--font-heading, var(--font-sans));
+    font-weight: var(--heading-weight-normal);
+    --font-weight-normal: var(--heading-weight-normal);
+    --font-weight-medium: var(--heading-weight-medium);
+    --tracking-tight: var(--heading-tracking-tight);
+    --tracking-tighter: var(--heading-tracking-tighter);
+    --text-5xl--line-height: var(--heading-leading-display);
+    --text-6xl--line-height: var(--heading-leading-display);
+    --text-7xl--line-height: var(--heading-leading-display);
+  }
+
+  /* Optical corrections Tailwind does not ship. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer base {
+  /* No focus rule here on purpose. The shadcn stylesheet already ships a
+     global `:focus-visible { outline: 2px solid var(--ring); outline-offset:
+     2px }`, so every control on this page — including the header links, the
+     footer links and the card links that look like they declare nothing — is
+     already ringed, and already ringed with the offset a rounded-full control
+     needs. A second rule here was redundant, and the skill's own instruction
+     is to leave focus rings alone. */
+
+  /* No 300ms wait for a double-tap that is never coming, and no grey flash
+     box over a pill on Android. Both are touch defaults that read as lag. */
+  :where(a, button, summary, label, select, [role="button"]) {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Unlayered on purpose: @layer base loses to the utilities layer, so these
+   overrides have to sit outside the cascade layers to actually win. */
+
+/* `html { scroll-behavior: smooth }` used to live here and must not come back.
+   It smooths in-page anchors, and it also smooths the scroll-to-top the App
+   Router performs on every client navigation — which the route's own render
+   then interrupts, so the new page arrives still standing at the old page's
+   offset. Click a tutor from halfway down the listing and the profile opens in
+   the middle of its reviews.
+
+   Measured either way on the same click: with smooth, 1084 before and 1084
+   after; with auto, 1084 before and 0 after. The two cannot both be had from
+   this property, and landing on the right part of the page beats animating the
+   way there. Anywhere the animation is actually wanted, the call site asks for
+   it — `scrollIntoView({ behavior: "smooth" })` in the pagination and in the
+   booking flow — which is unaffected by this and keeps working.
+
+   `scroll-padding-top` above is a separate property and still gives anchors
+   their landing clear of the sticky header. */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+
+  /* The blanket kill. Individual components carry motion-reduce: variants for
+     the motion they own, but a template is going to grow motion this file has
+     never heard of, and the floor is that the page is complete with every
+     animation off. 0.01ms rather than 0s so animationend still fires. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Section reveal. Progressive enhancement, and every part of it is chosen for
+   the failure mode rather than for the effect:
+
+     - The hidden state is keyed to a data attribute that only JavaScript ever
+       sets. No JavaScript, hydration that never lands, a crashed observer —
+       all of them leave the page rendered, which is the one thing this must
+       not be able to break.
+     - reveal.tsx skips any section already on screen when it arms, so nothing
+       above the fold flashes out and back in.
+     - It also skips everything under prefers-reduced-motion, and the blanket
+       rule above is the second line of defence if it somehow does not.
+
+   The alternative was `animation-timeline: view()` — no JavaScript at all, and
+   genuinely the better technique. It is not here because its hidden state is
+   CSS, so a browser that supports the property but resolves the timeline
+   differently renders a blank section, and that is a failure a sold template
+   cannot carry. */
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(1.25rem);
+}
+
+/* 900ms on a cubic ease-out, and the curve did more of the work than the
+   number. This ran 600ms on cubic-bezier(0.22, 1, 0.36, 1) — a *quintic* ease
+   out, which spends about nine tenths of the distance in the first third of
+   the time, so the fade was perceptually over in a quarter of a second whatever
+   the duration said. Lengthening it alone bought less than it looks: 600 to 900
+   moved the nine-tenths mark from 254ms to 375. Softening the curve at the same
+   900 moves it to 523, because a cubic rides the distance out instead of
+   bolting and then coasting.
+
+   The stroke animation below keeps the quintic on purpose. It is a pen drawing
+   a line, and a pen does leave fast and slow down; this is a section arriving,
+   and that wants an even hand. Same 900ms, so the two still read as one speed.
+
+   Transform and opacity only: the two a compositor runs without laying out the
+   page again. */
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-arrive) var(--ease-arrive),
+    transform var(--duration-arrive) var(--ease-arrive);
+}
+
+/* A drawn line — the ring round a word, the arrow to a panel — draws itself
+   when it scrolls into view, pen on paper. Built the way the reveal above is:
+   the hidden state is keyed to an attribute only components/site/drawn.tsx
+   ever sets, so with no JavaScript the attribute never arrives, neither rule
+   applies, and the stroke is simply there. pathLength="1" on the path is what
+   makes the dash a fraction rather than a length in user units. Under reduced
+   motion the hook never sets the attribute, and the blanket rule above is the
+   second line of defence. */
+[data-draw="pending"] .draw-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+[data-draw="on"] .draw-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-stroke var(--duration-arrive) var(--ease-answer) 150ms
+    forwards;
+}
+
+@keyframes draw-stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Print, and it is the two mechanisms above that make this necessary. Both
+   hide something and hand the job of putting it back to an observer, and a
+   printer never scrolls: a reader who lands on the home page and hits Ctrl+P
+   gets the hero and then fourteen blank sections, with the ring in {02} and
+   the arrow in {04} missing from the two that had them.
+
+   Paper is one long viewport, so everything on it has already arrived. The
+   selectors take the attribute rather than one of its values, because a
+   section caught mid-transition is `shown` and still part way through the
+   rise — on paper there is no part way. */
+@media print {
+  /* 1. `transition: none` beside the two values, so a section that is mid-rise
+     when the sheet is composed is not caught part way through it. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  [data-draw] .draw-stroke {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+
+  /* 2. The same rhythm, rescaled from a scroll to a sheet. The page runs on
+     `gap-32 sm:gap-40`, and A4 lays out around 750 CSS pixels wide — `sm:`
+     matches, so every boundary on paper was 160px, near a quarter of a sheet
+     of nothing. No `!important`: an unlayered rule already beats a utility. */
+  main {
+    gap: 3rem;
+  }
+
+  /* 3. Sections stay breakable on purpose. Several are taller than a sheet,
+     and `avoid` on those does not prevent the cut — it pushes the whole
+     section onto a fresh page and cuts it there anyway, which spends a blank
+     page to fix nothing. The rule belongs on the things that are shorter than
+     a sheet and look broken in half: a card, a quote, a table row. */
+  article,
+  figure,
+  blockquote,
+  table,
+  li {
+    break-inside: avoid;
+  }
+
+  /* And a heading is never the last line on a sheet. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  /* 4. Print the design rather than a bleached copy of it. Four sections are
+     built on `bg-foreground` with light ink on them — the closing band, the
+     costs band, the checks film and the earnings block on /become-a-tutor —
+     and with the fill dropped they print white on white, which is not a
+     faded section but a missing one. Drop these two declarations if you would
+     rather the visitor's "Background graphics" setting won, but look at those
+     four first. */
+  :root {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* A chip rail scrolls sideways at mobile rather than wrapping: a wrapped filter
+   row becomes a three-line block that pushes what it filters off the screen,
+   and the selected chip changes row whenever a neighbour's label changes
+   length. The two scrollbar declarations are halves of one idea, so the second
+   rail in the project turns them into a utility rather than a copied pair. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* A figure set as a dot matrix rather than as solid ink. The dots are a
+   background clipped to the glyph, so the numeral keeps its own face, its own
+   kerning and whatever the switch points --font-heading at — a dot-matrix
+   typeface would keep none of those.
+
+   The unit hanging off a figure is not part of it: any child that sets a
+   colour of its own paints over the clipped background and stays solid, which
+   is how `4.8/5` comes out with the 4.8 in dots and the /5 in muted ink
+   without either being written twice.
+
+   The grid is 2.5px, and it is a narrow window. A stroke has to be several
+   cells wide or the dots land irregularly inside it and the glyph reads as
+   eaten rather than as screened — at 3px a 60px numeral came out as an
+   outline. Go the other way and the dots touch: at 2px they merge at 1x and
+   the numeral is solid ink with the texture gone. 2.5px screens a 36px numeral
+   and still halftones a 96px one.
+
+   Second use in the project, so it stops being an inline style pair and
+   becomes this. */
+/* Hold an animation where it is. Written as a utility because it is reached
+   for through variants — `group-hover/story:paused`, `group-focus-within/story:paused`
+   — and a variant needs something to apply to. The hero pager is the one user:
+   a carousel that keeps moving under a reader who has stopped to look at it,
+   or under a keyboard that has just landed in it, is a carousel fighting the
+   person using it. */
+@utility paused {
+  animation-play-state: paused;
+}
+
+@utility ghost-digits {
+  background-image: radial-gradient(
+    var(--ghost, var(--foreground)) 0.8px,
+    transparent 0.9px
+  );
+  background-size: 2.5px 2.5px;
+}
+
+/* The same screen in the brand hue. Set --ghost on the element rather than
+   adding a second utility: the dots are a background, so `text-primary-ink` does
+   nothing to them, and a variable is what lets a hover swap the ink back. */
+@utility ghost-digits-brand {
+  --ghost: var(--primary-ink);
+}
+
+/* Grain. A film of noise over a coloured surface, so it reads as coloured
+   paper stock rather than as a flat CSS fill: an SVG turbulence tile as the
+   background image, multiplied over whatever background colour the element
+   already carries, black at a tenth of a tenth. One surface takes it now,
+   the brand-green close band; the pastel bands that took it were settled
+   the other way, and on the subject band it was taken off because the
+   multiply read a step darker than the rung.
+
+   It occupies background-image, so it cannot share an element with
+   paper-grid below. */
+@utility paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  background-blend-mode: multiply;
+}
+
+/* Graph paper. The results' three figures sit on it, because a number
+   printed on a ruled ground reads as worked out, and the same number on a
+   blank one reads as claimed. Two hairline gradients rather than an image,
+   so it re-tints with the ground and costs nothing to ship. The lines are
+   the ink at a twentieth: at the hairline token's own strength the grid
+   competes with the type standing on it. */
+@utility paper-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--foreground) 5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--foreground) 5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 24px 24px;
+}
